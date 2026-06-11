@@ -1,5 +1,6 @@
 fastapi>=0.111.0
 uvicorn[standard]>=0.29.0
+sqlalchemy>=2.0.36  # 2.0.27 bundled with sqlmodel breaks on Python 3.13
 sqlmodel>=0.0.18
 httpx>=0.27.0
 sse-starlette>=2.1.0

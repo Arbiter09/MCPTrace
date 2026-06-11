@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "${MCPTRACE_PORT:-8000}:8000"
+    env_file:
+      - .env.docker
+    environment:
+      - DATABASE_URL=sqlite:///./data/mcptrace.db
+      - MCPTRACE_PORT=8000
+    volumes:
+      - ./snapshots:/app/snapshots:ro
+      - mcptrace_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mcptrace_data:

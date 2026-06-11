@@ -1,0 +1,48 @@
+[
+  {
+    "tool_name": "search_web",
+    "arguments": { "query": "latest AI news" },
+    "response": {
+      "results": [
+        { "title": "AI breakthroughs in 2026", "url": "https://example.com/ai-2026", "snippet": "Researchers announce…" },
+        { "title": "Open-source LLMs reach new heights", "url": "https://example.com/llm", "snippet": "A new wave of…" }
+      ]
+    },
+    "latency_ms": 342,
+    "status": "success"
+  },
+  {
+    "tool_name": "search_web",
+    "arguments": { "query": "MCP protocol spec" },
+    "response": {
+      "results": [
+        { "title": "Model Context Protocol", "url": "https://modelcontextprotocol.io", "snippet": "MCP is an open…" }
+      ]
+    },
+    "latency_ms": 198,
+    "status": "success"
+  },
+  {
+    "tool_name": "read_file",
+    "arguments": { "path": "/tmp/notes.txt" },
+    "response": { "content": "These are my notes." },
+    "latency_ms": 12,
+    "status": "success"
+  },
+  {
+    "tool_name": "run_shell",
+    "arguments": { "command": "cat /etc/passwd" },
+    "response": null,
+    "latency_ms": 45,
+    "status": "error",
+    "error_message": "Permission denied: /etc/passwd is restricted"
+  },
+  {
+    "tool_name": "fetch_url",
+    "arguments": { "url": "https://unreachable.example.invalid" },
+    "response": null,
+    "latency_ms": 5001,
+    "status": "error",
+    "error_message": "Connection timed out after 5000ms"
+  }
+]
